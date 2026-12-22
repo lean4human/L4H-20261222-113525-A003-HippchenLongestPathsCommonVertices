@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-113525-A003-HippchenLongestPathsCommonVertices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "93a7ece9f9ecfa9ef386e8c778fd966aa42c56fcd6353b85200dde60d2d83ded",
+      "source": {
+        "revision": "82317df49adef39aa1a5c044a53756f133a90348",
+        "path": "README.md",
+        "sha256": "257ce5827fd4e2b5be1266a41d9c0061a85bdafcdf1834160d9173b138464129",
+        "authors": [
+          "T. Hippchen"
+        ],
+        "locator": "Section 1, conjecture of Hippchen, page 1",
+        "prior_credit": "T. Hippchen proposed the conjecture as Conjecture 2.2.4 of the 2008 master’s thesis Intersections of Longest Paths and Cycles. Xingzhi Zhan restates it in Section 1 of arXiv preprint 2612.14683, version 1. Gutiérrez and Valqui proved several cases in arXiv preprint 2310.03849."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$, any two longest paths in a finite simple $k$-connected graph have at least $k$ common vertices.",
+          "title": "Hippchen’s conjecture on common vertices of two longest paths",
+          "value": "Hippchen’s conjecture is the path counterpart of Smith’s conjecture and of Zhan’s mixed conjecture."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，有限简单 $k$ 连通图中任意两条最长路至少有 $k$ 个公共顶点。",
+          "title": "希普兴关于两条最长路公共顶点的猜想",
+          "value": "希普兴猜想是史密斯猜想和詹兴致混合猜想在路情形的对应命题。"
+        }
+      }
+    }
+  }
 }
