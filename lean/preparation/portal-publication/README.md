@@ -1,0 +1,21 @@
+# Lean4Human publication
+
+**Status: preparing**
+
+The portal freezes the statement below and registers the exact [Lean target](../../targets/proposition/Target.lean). The [Mathesis worksheet](../../PROPOSITION.md) describes source review and admission.
+
+## Title
+
+    Hippchen’s conjecture on common vertices of two longest paths
+
+## Original statement
+
+    For every integer $k\ge 2$, any two longest paths in a finite simple $k$-connected graph have at least $k$ common vertices.
+
+## Source or original work
+
+    Xingzhi Zhan, Intersection of a longest path and a longest cycle in a k-connected graph, arXiv preprint 2612.14683, version 1, December 2026. Section 1, conjecture of Hippchen, page 1. The conjecture is Conjecture 2.2.4 of T. Hippchen’s 2008 master’s thesis at Georgia State University.
+
+## Definitions and assumptions
+
+    Graphs are finite and simple. A graph is $k$-connected when it has more than $k$ vertices and deleting any set of fewer than $k$ vertices leaves a connected graph. A longest path, called a detour, is a path whose length is maximum among all paths of the graph. Common vertices are counted once each.
