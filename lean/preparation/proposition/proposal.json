@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "proposed the same bound for two detours",
+      "id": "source-claim",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),\n    2 ≤ k → ZhanLongest.IsKConnected G k →\n    ∀ (a b c d : V) (P₁ : G.Walk a b) (P₂ : G.Walk c d),\n      ZhanLongest.IsDetour P₁ → ZhanLongest.IsDetour P₂ →\n      k ≤ (P₁.support.toFinset ∩ P₂.support.toFinset).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82317df49adef39aa1a5c044a53756f133a90348",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the conjecture for every connectivity at least two, with local definitions of vertex connectivity and of longest paths.",
+      "credit": "Proposed by T. Hippchen in a 2008 master’s thesis. Restated by Xingzhi Zhan in arXiv preprint 2612.14683, version 1.",
+      "motivation": "Do two longest paths in a highly connected graph always overlap in at least as many vertices as the connectivity?",
+      "statement": "For every integer $k\\ge 2$, any two longest paths in a finite simple $k$-connected graph have at least $k$ common vertices.",
+      "title": "Hippchen’s conjecture on common vertices of two longest paths"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个不小于二的连通度陈述该猜想，并在文件中局部定义点连通性与最长路。",
+      "credit": "该猜想由希普兴在二零零八年的硕士论文中提出，詹兴致在 arXiv 预印本 2612.14683 第一版中重述。",
+      "motivation": "在高连通图中，两条最长路的公共顶点数是否总不少于连通度？",
+      "statement": "对每个整数 $k\\ge 2$，有限简单 $k$ 连通图中任意两条最长路至少有 $k$ 个公共顶点。",
+      "title": "希普兴关于两条最长路公共顶点的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A003-HippchenLongestPathsCommonVertices",
+  "review_scope": {
+    "boundary_cases": "For connectivity two the claim asks for two common vertices. The two paths may coincide or be reversals of each other. A longest path in a connected graph with at least two vertices has positive length.",
+    "correspondence": {
+      "conclusion": "For every integer $k\\ge 2$, any two longest paths in a finite simple $k$-connected graph have at least $k$ common vertices.",
+      "correspondence": "The same bound refers to Smith’s bound of $k$ common vertices in a $k$-connected graph with $k\\ge 2$, stated in the preceding sentence of the source. Each path is maximal among all path walks with arbitrary endpoints. The count is the size of the intersection of their vertex sets.",
+      "definitions": "ZhanLongest.IsKConnected requires more than k vertices and connectivity of the subgraph induced on the complement of every vertex set of size below k. ZhanLongest.IsDetour is a path walk whose length bounds the length of every path walk of the graph, and ZhanLongest.IsCummerbund is a cycle walk whose length bounds the length of every cycle walk. Common vertices are the intersection of the two support finsets.",
+      "hypotheses": "The graph is any finite simple graph on a type with decidable equality, and the connectivity parameter is at least two.",
+      "reviewer": "site-review-swc484ObjujB-1wCHi6cbIIamVpbMYmyqM64X_M7iTc",
+      "scope": "The full conjecture for all connectivities at least two. Known partial cases are recorded as background references.",
+      "source_statement": "Hippchen [3, Conjecture 2.2.4] proposed the same bound for two detours."
+    },
+    "dependencies": "Uses Mathlib simple graphs, walks, paths, induced subgraphs and connectivity. Vertex connectivity is defined locally.",
+    "domains": "Graphs are finite and simple. A graph is $k$-connected when it has more than $k$ vertices and deleting any set of fewer than $k$ vertices leaves a connected graph. A detour is a path whose length is maximum among all paths of the graph, and a cummerbund is a cycle whose length is maximum among all cycles of the graph. Common vertices are counted once each.",
+    "nonvacuity": "The complete graph on $k+1$ vertices is $k$-connected and has a Hamiltonian path, which is a longest path. Every finite nonempty graph has a longest path.",
+    "preparer": "site-publication-82317df49adef39aa1a5c044a53756f133a90348",
+    "reviewer": "site-review-swc484ObjujB-1wCHi6cbIIamVpbMYmyqM64X_M7iTc",
+    "source_sha256": "257ce5827fd4e2b5be1266a41d9c0061a85bdafcdf1834160d9173b138464129",
+    "target_digest": "93a7ece9f9ecfa9ef386e8c778fd966aa42c56fcd6353b85200dde60d2d83ded"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "T. Hippchen"
+    ],
+    "locator": "Section 1, conjecture of Hippchen, page 1",
+    "path": "README.md",
+    "prior_credit": "T. Hippchen proposed the conjecture as Conjecture 2.2.4 of the 2008 master’s thesis Intersections of Longest Paths and Cycles. Xingzhi Zhan restates it in Section 1 of arXiv preprint 2612.14683, version 1. Gutiérrez and Valqui proved several cases in arXiv preprint 2310.03849.",
+    "revision": "82317df49adef39aa1a5c044a53756f133a90348",
+    "sha256": "257ce5827fd4e2b5be1266a41d9c0061a85bdafcdf1834160d9173b138464129"
+  },
+  "source_digest": "257ce5827fd4e2b5be1266a41d9c0061a85bdafcdf1834160d9173b138464129",
+  "sources": {
+    "README.md": {
+      "sha256": "257ce5827fd4e2b5be1266a41d9c0061a85bdafcdf1834160d9173b138464129"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Combinatorics.SimpleGraph.Maps\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\n/-- A finite simple graph is `k`-connected when it has more than `k` vertices and stays\nconnected after deleting any set of fewer than `k` vertices. -/\ndef ZhanLongest.IsKConnected {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  k < Fintype.card V ∧ ∀ S : Finset V, S.card < k → (G.induce ((↑S : Set V)ᶜ)).Connected\n\n/-- A detour is a path whose length is maximum among all paths of the graph. -/\ndef ZhanLongest.IsDetour {V : Type} {G : SimpleGraph V} {a b : V} (P : G.Walk a b) : Prop :=\n  P.IsPath ∧ ∀ (c d : V) (Q : G.Walk c d), Q.IsPath → Q.length ≤ P.length\n\n/-- A cummerbund is a cycle whose length is maximum among all cycles of the graph. -/\ndef ZhanLongest.IsCummerbund {V : Type} {G : SimpleGraph V} {v : V} (C : G.Walk v v) : Prop :=\n  C.IsCycle ∧ ∀ (u : V) (D : G.Walk u u), D.IsCycle → D.length ≤ C.length\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),\n    2 ≤ k → ZhanLongest.IsKConnected G k →\n    ∀ (a b c d : V) (P₁ : G.Walk a b) (P₂ : G.Walk c d),\n      ZhanLongest.IsDetour P₁ → ZhanLongest.IsDetour P₂ →\n      k ≤ (P₁.support.toFinset ∩ P₂.support.toFinset).card\n",
+    "state": "preparing",
+    "target_digest": "93a7ece9f9ecfa9ef386e8c778fd966aa42c56fcd6353b85200dde60d2d83ded"
+  },
+  "target_id": "proposition"
+}

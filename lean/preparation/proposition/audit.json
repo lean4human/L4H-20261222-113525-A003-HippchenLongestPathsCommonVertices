@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k equal to two the triangle has all three vertices on any longest path.",
+      "clause": "source-claim",
+      "conclusion": "Conversion of the two support lists to finite sets counts distinct common vertices and the lower bound is k.",
+      "definitions": "A maximal length comparison against every simple walk of the specified kind selects the longest paths.",
+      "dependencies": "The induced complement models vertex deletion. SimpleGraph walk supports include the endpoints.",
+      "hypotheses": "Deleting any set of fewer than k vertices preserves connectedness and the order exceeds k.",
+      "nonvacuity": "Complete graphs on k plus one vertices have spanning paths and survive all prescribed deletions.",
+      "quantifiers": "Both longest paths vary independently over each finite simple graph and every integer k at least two.",
+      "scope_and_credit": "Page one attributes this conjecture to Hippchen, with longest paths in place of cycles.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1510f6c49bc2d6084ff76c333aab7ede93c1bd44714148b1c5ed0ea2c1098df",
+  "repository": "lean4human/L4H-20261222-113525-A003-HippchenLongestPathsCommonVertices",
+  "reviewer_operation": "site-review-swc484ObjujB-1wCHi6cbIIamVpbMYmyqM64X_M7iTc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both longest paths vary independently over each finite simple graph and every integer k at least two. Deleting any set of fewer than k vertices preserves connectedness and the order exceeds k. A maximal length comparison against every simple walk of the specified kind selects the longest paths. Conversion of the two support lists to finite sets counts distinct common vertices and the lower bound is k.",
+  "source_digest": "257ce5827fd4e2b5be1266a41d9c0061a85bdafcdf1834160d9173b138464129",
+  "target_id": "proposition"
+}
