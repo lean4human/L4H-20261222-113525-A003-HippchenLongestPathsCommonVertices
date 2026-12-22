@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "93a7ece9f9ecfa9ef386e8c778fd966aa42c56fcd6353b85200dde60d2d83ded",
-      "source": {
-        "revision": "82317df49adef39aa1a5c044a53756f133a90348",
-        "path": "README.md",
-        "sha256": "257ce5827fd4e2b5be1266a41d9c0061a85bdafcdf1834160d9173b138464129",
-        "authors": [
-          "T. Hippchen"
-        ],
-        "locator": "Section 1, conjecture of Hippchen, page 1",
-        "prior_credit": "T. Hippchen proposed the conjecture as Conjecture 2.2.4 of the 2008 master’s thesis Intersections of Longest Paths and Cycles. Xingzhi Zhan restates it in Section 1 of arXiv preprint 2612.14683, version 1. Gutiérrez and Valqui proved several cases in arXiv preprint 2310.03849."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 2$, any two longest paths in a finite simple $k$-connected graph have at least $k$ common vertices.",
@@ -35,7 +23,43 @@
           "title": "希普兴关于两条最长路公共顶点的猜想",
           "value": "希普兴猜想是史密斯猜想和詹兴致混合猜想在路情形的对应命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For connectivity two the claim asks for two common vertices. The two paths may coincide or be reversals of each other. A longest path in a connected graph with at least two vertices has positive length.",
+        "correspondence": {
+          "conclusion": "For every integer $k\\ge 2$, any two longest paths in a finite simple $k$-connected graph have at least $k$ common vertices.",
+          "correspondence": "The same bound refers to Smith’s bound of $k$ common vertices in a $k$-connected graph with $k\\ge 2$, stated in the preceding sentence of the source. Each path is maximal among all path walks with arbitrary endpoints. The count is the size of the intersection of their vertex sets.",
+          "definitions": "ZhanLongest.IsKConnected requires more than k vertices and connectivity of the subgraph induced on the complement of every vertex set of size below k. ZhanLongest.IsDetour is a path walk whose length bounds the length of every path walk of the graph, and ZhanLongest.IsCummerbund is a cycle walk whose length bounds the length of every cycle walk. Common vertices are the intersection of the two support finsets.",
+          "hypotheses": "The graph is any finite simple graph on a type with decidable equality, and the connectivity parameter is at least two.",
+          "reviewer": "site-review-swc484ObjujB-1wCHi6cbIIamVpbMYmyqM64X_M7iTc",
+          "scope": "The full conjecture for all connectivities at least two. Known partial cases are recorded as background references.",
+          "source_statement": "Hippchen [3, Conjecture 2.2.4] proposed the same bound for two detours."
+        },
+        "dependencies": "Uses Mathlib simple graphs, walks, paths, induced subgraphs and connectivity. Vertex connectivity is defined locally.",
+        "domains": "Graphs are finite and simple. A graph is $k$-connected when it has more than $k$ vertices and deleting any set of fewer than $k$ vertices leaves a connected graph. A detour is a path whose length is maximum among all paths of the graph, and a cummerbund is a cycle whose length is maximum among all cycles of the graph. Common vertices are counted once each.",
+        "evidence": {
+          "audit_sha256": "7d7357d50543721a970c4823d91f64e0f952f8d6e8bd92b785ff3ce2a5804557",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f1510f6c49bc2d6084ff76c333aab7ede93c1bd44714148b1c5ed0ea2c1098df"
+        },
+        "nonvacuity": "The complete graph on $k+1$ vertices is $k$-connected and has a Hamiltonian path, which is a longest path. Every finite nonempty graph has a longest path.",
+        "preparer": "site-publication-82317df49adef39aa1a5c044a53756f133a90348",
+        "reviewer": "site-review-swc484ObjujB-1wCHi6cbIIamVpbMYmyqM64X_M7iTc",
+        "source_sha256": "257ce5827fd4e2b5be1266a41d9c0061a85bdafcdf1834160d9173b138464129",
+        "target_digest": "93a7ece9f9ecfa9ef386e8c778fd966aa42c56fcd6353b85200dde60d2d83ded"
+      },
+      "source": {
+        "authors": [
+          "T. Hippchen"
+        ],
+        "locator": "Section 1, conjecture of Hippchen, page 1",
+        "path": "README.md",
+        "prior_credit": "T. Hippchen proposed the conjecture as Conjecture 2.2.4 of the 2008 master’s thesis Intersections of Longest Paths and Cycles. Xingzhi Zhan restates it in Section 1 of arXiv preprint 2612.14683, version 1. Gutiérrez and Valqui proved several cases in arXiv preprint 2310.03849.",
+        "revision": "82317df49adef39aa1a5c044a53756f133a90348",
+        "sha256": "257ce5827fd4e2b5be1266a41d9c0061a85bdafcdf1834160d9173b138464129"
+      },
+      "state": "ready",
+      "target_digest": "93a7ece9f9ecfa9ef386e8c778fd966aa42c56fcd6353b85200dde60d2d83ded"
     }
   }
 }
